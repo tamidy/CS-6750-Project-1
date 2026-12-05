@@ -3,6 +3,9 @@ import Matches from "./screens/Matches.jsx";
 import BeforeApply from "./screens/BeforeApply.jsx";
 import Application from "./screens/Application.jsx";
 import Saved from "./screens/Saved.jsx";
+import Profile from "./screens/Profile.jsx";
+import ResumePreview from "./screens/ResumePreview.jsx";
+import ExportResume from "./screens/ExportResume.jsx";
 
 const initialApp = {
   contact: { name: "John Doe", email: "john_doe12@gmail.com", phone: "+1 (XXX) XXX-XXXX", location: "San Francisco, CA" },
@@ -30,7 +33,7 @@ export default function App() {
   const onTab = (tab) => {
     if (tab === "discover") go("matches");
     if (tab === "activity") go("saved");
-    // Profile isn't part of this prototype.
+    if (tab === "profile") go("profile");
   };
 
   return (
@@ -46,6 +49,11 @@ export default function App() {
           onSubmit={() => { update({ submitted: true, savedNow: false }); go("saved"); }}
         />
       )}
+      {screen === "profile" && <Profile app={app} onGenerate={() => go("preview")} onTab={onTab} />}
+      {screen === "preview" && (
+        <ResumePreview app={app} onBack={() => go("profile")} onContinue={() => go("export")} onEditProfile={() => go("profile")} />
+      )}
+      {screen === "export" && <ExportResume app={app} onBack={() => go("preview")} />}
       {screen === "saved" && (
         <Saved app={app} onResume={() => { update({ savedNow: false }); go("application"); }} onTab={onTab} />
       )}

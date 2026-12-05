@@ -23,3 +23,9 @@ progress logic in `src/progress.js`. Colors live in the `:root` variables in
 
 Don't point Pages at the repo root or branch directly: the source `index.html`
 loads `/src/main.jsx`, which browsers can't run, and it 404s.
+
+## Resume generator screens
+
+Profile tab → Generate my resume → Resume preview → Continue to export.
+"Download PDF" opens the print dialog with only the resume visible (choose
+"Save as PDF"); the Word option downloads a .doc file Word can open.

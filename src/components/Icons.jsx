@@ -25,3 +25,9 @@ export const Check = ({ size = 14 }) => (
 export const Chevron = () => (
   <svg {...base} width="14" height="14" strokeWidth="2"><path d="m6 9 6 6 6-6" /></svg>
 );
+export const ArrowDown = () => (
+  <svg {...base} width="18" height="18" strokeWidth="2"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
+);
+export const ArrowUpRight = () => (
+  <svg {...base} width="13" height="13" strokeWidth="2"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+);
