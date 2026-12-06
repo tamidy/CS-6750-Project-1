@@ -1,6 +1,8 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-// "./" makes built asset paths relative, so the site works from a
-// GitHub Pages subpath like https://user.github.io/repo-name/
-export default defineConfig({ base: "./", plugins: [react()] });
+export default defineConfig({
+  plugins: [react()],
+  base: '/CS-6750-Project-1/', // Replace with your actual repository name
+})
+
